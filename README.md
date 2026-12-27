@@ -1,14 +1,54 @@
 # CouchBrowse
 
-A Chromium-based (Electron) web browser made for the couch: drive it with a game controller, with ad and pop-up blocking built in.
+A web browser you can use from the sofa. CouchBrowse is an Electron (Chromium) browser designed to be driven with a game controller on a TV or big screen, while still working with a mouse and keyboard.
+
+![Home screen with the on-screen keyboard open](screenshots/home-keyboard.png)
+
+## Screenshots
+
+**Browse with the controller pointer**
+
+![Search results in fullscreen with the controller pointer](screenshots/controller-pointer.png)
+
+**Top bar with tabs, address, history and blocked count**
+
+![Top bar shown above search results](screenshots/top-bar.png)
 
 ## Features
 
-- Gamepad pointer, scrolling, tabs and an on-screen keyboard
-- Ad, tracker and pop-up blocking using filter lists
-- Home screen with your own sites and an Unsplash background
-- History and Settings open as tabs, so they work with a controller
-- Steam overlay support
+**Controller**
+- Left stick moves the pointer, right stick scrolls, and the buttons handle clicks, tabs and navigation
+- On-screen keyboard that opens when you select a text box and can use your Windows keyboard layouts, such as English and Arabic
+- Controller access to the top bar and right-click menu
+
+**Blocking**
+- Ad and tracker blocking with updatable filter lists and your own custom rules
+- YouTube video ad blocking
+- Smart or strict pop-up blocking
+- Always-blocked sites list and per-site exceptions
+
+**Extras**
+- Desktop shortcuts that open a specific site (Windows and Linux)
+- Tabs and browsing history
+
+## Controls
+
+| Button | Action |
+|---|---|
+| Left stick | Move pointer |
+| Right stick | Scroll |
+| A | Click |
+| B / LT | Back |
+| RT | Forward |
+| X | Space |
+| Y | F key |
+| LB / RB | Switch tabs |
+| View | Close tab |
+| Menu | Home |
+| Menu + RB | Quit |
+| Left stick press | Reload |
+| Right stick press | Right-click |
+| D-pad | Arrow keys |
 
 ## Run from source
 
@@ -26,27 +66,6 @@ npm run build
 ```
 
 The app is written to `dist/CouchBrowse-win32-x64`. Keep the `LICENSE` files in that folder when you share it.
-
-## Controller
-
-| Button | Action |
-|---|---|
-| Left stick / Right stick | Pointer / scroll |
-| A / B | Click / back |
-| X / Y | Space (play and pause) / F key (fullscreen) |
-| LB / RB | Switch tabs |
-| LT / RT | Back / forward |
-| View / Menu | Close tab / home |
-| Left stick press / Right stick press | Reload / right-click |
-| Menu + RB | Quit |
-
-To reach the top bar while it is hidden, keep pushing the left stick up at the top edge of the screen.
-
-## Google sign-in (optional)
-
-No Google keys are included. To use it, save your own Desktop app client file as `%APPDATA%\CouchBrowse\google-oauth.json`.
-
-## Data
 
 Settings, history and logins are stored in `%APPDATA%\CouchBrowse`.
 
