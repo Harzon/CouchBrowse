@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https://images.unsplash.com; script-src 'self'; style-src 'self'; form-action https://www.google.com">
+<title>Home</title>
+<link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <main>
+    <h1>CouchBrowse</h1>
+    <form action="https://www.google.com/search" method="get"><input name="q" placeholder="Search the web" dir="auto"></form>
+    <div id="sites"></div>
+    <button type="button" id="add">+ Add site</button>
+    <p id="status" role="status"></p>
+    <p class="hint">Right-click a site (R3 on a controller) to edit, remove or make a shortcut.</p>
+    <div id="menu" hidden></div>
+    <a id="credit" hidden></a>
+    <div id="corner">
+      <button type="button" id="noBackground" hidden>Remove background</button>
+      <label class="file">Background<input id="backgroundFile" type="file" accept="image/*"></label>
+    </div>
+    <form id="editor" hidden>
+      <input id="siteUrl" type="text" inputmode="url" placeholder="Address, for example youtube.com" dir="auto">
+      <input id="siteName" type="text" placeholder="Name (optional)" maxlength="40" dir="auto">
+      <div class="picture">
+        <img id="preview" alt="" hidden>
+        <label class="file">Choose picture<input id="sitePicture" type="file" accept="image/*"></label>
+        <button type="button" id="noPicture" hidden>Remove picture</button>
+      </div>
+      <div><button type="submit">Save</button> <button type="button" id="cancel">Cancel</button></div>
+      <p id="error"></p>
+    </form>
+  </main>
+  <script src="unsplash.js"></script>
+  <script src="home.js"></script>
+</body></html>

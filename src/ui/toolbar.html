@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'"><title>Toolbar</title><link rel="stylesheet" href="toolbar.css"></head>
+<body>
+  <div id="tabbar"><div id="tabs"></div><button id="newTab" title="New tab (Ctrl+T)">+</button></div>
+  <div id="nav">
+    <button id="back" title="Back">←</button>
+    <button id="forward" title="Forward">→</button>
+    <button id="reload" title="Reload">⟳</button>
+    <button id="home" title="Home (Alt+Home)">⌂ Home</button>
+    <button id="history" title="History (Ctrl+H)">History</button>
+    <form id="form"><input id="address" spellcheck="false" placeholder="Search or enter address"></form>
+    <button id="shieldMenu" title="Blocking options">🛡 <span id="count">0</span></button>
+    <button id="toggleTheme" title="Dark or light mode">☾</button>
+    <button id="openSettings" title="Settings">⚙</button>
+  </div>
+  <div id="notice" hidden>
+    <span id="noticeText"></span>
+    <button id="openBlocked">Open once</button>
+    <button id="allowPopups">Always allow on this site</button>
+    <button id="dismissNotice" title="Dismiss">✕</button>
+  </div>
+  <script src="toolbar.js"></script>
+</body></html>

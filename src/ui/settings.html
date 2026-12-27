@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'"><title>Settings</title><link rel="stylesheet" href="settings.css"></head>
+<body>
+<form id="form">
+  <h2>Home and search</h2>
+  <label>Home page<input id="homePage" placeholder="Empty = home screen with your sites"></label>
+  <label>Search URL<input id="searchUrl"></label>
+
+  <h2>Appearance</h2>
+  <label>Theme
+    <select id="theme">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+      <option value="system">Same as my computer</option>
+    </select>
+  </label>
+  <label class="row"><input type="checkbox" id="startFullscreen"> Start in fullscreen</label>
+  <label class="row"><input type="checkbox" id="mouseEdgeBar"> Show the top bar when the mouse rests on the top edge of the page</label>
+  <label class="row"><input type="checkbox" id="hideCursor"> Hide the real mouse cursor on web pages while the controller is in use</label>
+  <label class="row"><input type="checkbox" id="forceDark"> Force dark on all websites</label>
+
+  <h2>Game controller</h2>
+  <label class="row"><input type="checkbox" id="controller"> Use a gamepad</label>
+  <p>Left stick: pointer · Right stick: scroll · A: click · B: back · X: space · Y: F key ·
+  LB/RB: switch tabs · LT: back · RT: forward · View: close tab · Menu: home · Left stick press: reload · Right stick press: right-click · D-pad: arrow keys</p>
+
+  <h2>On-screen keyboard</h2>
+  <label class="row"><input type="checkbox" id="keyboard"> Open an on-screen keyboard when a text box is selected</label>
+  <p>With the keyboard open: D-pad moves the highlight · A: press key · X: backspace · Y: space · Menu: enter · B: close it. Moving the left stick goes back to the pointer.</p>
+
+  <h2>Blocking</h2>
+  <label class="row"><input type="checkbox" id="adblock"> Block ads and trackers</label>
+  <label class="row"><input type="checkbox" id="youtubeAds"> Block YouTube video ads</label>
+  <label>Pop-ups
+    <select id="popupMode">
+      <option value="smart">Smart: allow new tabs from my clicks, block the rest</option>
+      <option value="strict">Strict: block every new window and tab opened by pages</option>
+      <option value="off">Off: only block pop-ups matched by filters</option>
+    </select>
+  </label>
+  <label>Sites allowed to open pop-ups<textarea id="popupAllow" rows="3"></textarea></label>
+  <label>Sites with blocking turned off<textarea id="siteOff" rows="3"></textarea></label>
+
+  <label>Always blocked sites<textarea id="blockedSites" rows="3"></textarea></label>
+
+  <h2>Filter lists</h2>
+  <div id="lists"></div>
+  <div class="row"><input id="newList" placeholder="https://… address of another filter list"><button type="button" id="addList">Add list</button></div>
+  <button type="button" id="update">Update lists now</button>
+
+  <h2>My filters</h2>
+  <p>One per line. Examples: <code>||ads.example.com^</code> · <code>example.com##.banner</code> · <code>@@||good.example.com^</code></p>
+  <textarea id="myFilters" rows="9" spellcheck="false"></textarea>
+
+  <footer><button id="save">Save changes</button><span id="status"></span></footer>
+</form>
+<script src="settings.js"></script>
+<script src="settings-choices.js"></script>
+</body></html>

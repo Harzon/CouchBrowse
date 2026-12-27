@@ -1,0 +1,20 @@
+{
+  "name": "couchbrowse",
+  "productName": "CouchBrowse",
+  "version": "1.37.0",
+  "description": "Chromium-based (Electron) browser with ad and popup blocking",
+  "main": "src/main.js",
+  "private": true,
+  "author": "CouchBrowse",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . CouchBrowse --platform=win32 --arch=x64 --out=dist --icon=icon.ico --asar --overwrite"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 8px 24px; font: 14px system-ui, sans-serif; color: #1b1f24; background: #fff; }
+h2 { font-size: 16px; margin: 22px 0 10px; }
+label { display: block; margin-bottom: 10px; }
+input:not([type=checkbox]), select, textarea { display: block; width: 100%; margin-top: 4px; padding: 7px 9px; font: inherit; border: 1px solid #cfd5dd; border-radius: 6px; }
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: 13px; resize: vertical; }
+button { font: inherit; padding: 7px 14px; border: 1px solid #cfd5dd; border-radius: 6px; background: #f4f6f8; cursor: pointer; white-space: nowrap; }
+.row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.row input:not([type=checkbox]) { flex: 1; margin: 0; }
+.list span { flex: 1; }
+.list small { color: #5b6572; }
+footer { position: sticky; bottom: 0; background: #fff; padding: 12px 0; margin-top: 12px; display: flex; gap: 12px; align-items: center; }
+#save { background: #2563eb; border-color: #2563eb; color: #fff; }
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  body, footer { background: #1d2025; color: #e6e8eb; }
+  input:not([type=checkbox]), select, textarea { background: #272b31; color: #e6e8eb; border-color: #454b55; }
+  button { background: #2e3239; color: #e6e8eb; border-color: #454b55; }
+  .list small { color: #9aa3af; }
+}
+button[hidden] { display: none; }
+/* shown in a tab */
+body { max-width: 720px; margin: 0 auto; }
+select[hidden] { display: none; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+.choices button { white-space: normal; text-align: left; }
+.choices button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }

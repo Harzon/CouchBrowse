@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12vh 16px 40px; text-align: center; font: 15px system-ui, sans-serif; background: #f4f6f8; color: #1b1f24; }
+main { max-width: 860px; margin: 0 auto; }
+input { width: 100%; max-width: 520px; font: inherit; padding: 12px 18px; border: 1px solid #cfd5dd; border-radius: 24px; }
+button { font: inherit; color: inherit; cursor: pointer; border: 1px solid #cfd5dd; border-radius: 8px; background: #fff; padding: 7px 16px; }
+#sites { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 36px; }
+.tile { width: 132px; display: flex; flex-direction: column; gap: 6px; }
+.open { display: flex; flex-direction: column; align-items: center; gap: 10px; height: 128px; padding: 18px 8px; border: 1px solid #cfd5dd; border-radius: 14px; background: #fff; color: inherit; text-decoration: none; }
+.open:hover, .open:focus-visible { border-color: #3b82f6; }
+.letter { width: 52px; height: 52px; border-radius: 50%; display: grid; place-content: center; font-size: 24px; font-weight: 600; color: #fff; }
+.name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hint { font-size: 13px; opacity: .6; }
+#menu { position: fixed; display: flex; flex-direction: column; gap: 2px; padding: 4px; min-width: 210px; border: 1px solid #8886; border-radius: 10px; background: #fff; box-shadow: 0 6px 24px #0006; }
+#menu button { border: 0; text-align: start; background: none; }
+#menu button:hover, #menu button:focus-visible { background: #3b82f6; color: #fff; }
+.open img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; }
+#add { margin-top: 22px; font-size: 13px; padding: 5px 14px; }
+.picture { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.picture img { width: 48px; height: 48px; border-radius: 10px; }
+.file { cursor: pointer; border: 1px solid #8886; border-radius: 8px; padding: 7px 16px; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file:focus-within { border-color: #3b82f6; }
+[hidden] { display: none !important; }
+#editor { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 28px; }
+#error { color: #dc2626; margin: 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #1d2025; color: #e6e8eb; }
+  input, button, .open { background: #2e3239; color: #e6e8eb; border-color: #454b55; }
+}
+@media (prefers-color-scheme: dark) { #menu { background: #23262c; } }
+body.custom { background-size: cover; background-position: center; background-attachment: fixed; min-height: 100vh; }
+body.custom h1, body.custom .hint, body.custom #status { color: #fff; opacity: 1; text-shadow: 0 1px 4px #000, 0 0 12px #000; }
+#corner { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; font-size: 13px; }
+#corner button, #corner .file { padding: 6px 14px; background: #fff; color: #1b1f24; }
+@media (prefers-color-scheme: dark) { #corner button, #corner .file { background: #2e3239; color: #e6e8eb; } }
+
+/* ---------- animations (always on, they do not follow "reduce motion") ---------- */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.92) translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+main { animation: fade-in .5s ease-out both; }
+.tile { animation: rise-in .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 45ms + 80ms); }
+.open { transition: transform .2s cubic-bezier(.2, .8, .2, 1), border-color .2s, box-shadow .2s, background-color .2s; }
+.open:hover, .open:focus-visible { transform: translateY(-4px) scale(1.07); box-shadow: 0 10px 26px #0004; }
+.open:active { transform: scale(.97); transition-duration: .08s; }
+button, .file, input { transition: background-color .15s, border-color .15s, transform .12s, box-shadow .15s; }
+button:active:enabled { transform: scale(.96); }
+input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px #3b82f633; outline: none; }
+#menu { transform-origin: top left; animation: pop-in .14s ease-out both; }
+#editor:not([hidden]) { animation: drop-in .25s ease-out both; }
+#add, #corner { animation: fade-in .6s ease-out .5s both; }
+#credit { position: fixed; left: 16px; bottom: 16px; font-size: 12px; color: #fff; text-decoration: none; text-shadow: 0 1px 4px #000, 0 0 12px #000; }

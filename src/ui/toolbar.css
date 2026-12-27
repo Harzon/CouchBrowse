@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px system-ui, sans-serif; background: #dfe3e8; color: #1b1f24; overflow: hidden; user-select: none; }
+button { font: inherit; color: inherit; border: 0; background: transparent; border-radius: 6px; padding: 5px 9px; white-space: nowrap; cursor: pointer; }
+button:hover:enabled { background: #cfd5dd; }
+button:disabled { opacity: .35; cursor: default; }
+#tabbar { height: 36px; display: flex; align-items: flex-end; padding: 0 6px; gap: 4px; }
+#tabs { display: flex; gap: 2px; min-width: 0; }
+.tab { display: flex; align-items: center; height: 30px; width: 200px; min-width: 0; flex-shrink: 1; padding: 0 4px 0 10px; border-radius: 8px 8px 0 0; background: #ced4dc; }
+.tab.active { background: #fff; }
+.tab span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tab button { padding: 0 6px; }
+#nav { height: 46px; display: flex; align-items: center; gap: 3px; padding: 0 8px; background: #fff; border-bottom: 1px solid #cfd5dd; }
+#form { flex: 1; min-width: 80px; display: flex; }
+#address { width: 100%; font: inherit; padding: 6px 12px; border: 1px solid #cfd5dd; border-radius: 16px; background: #f4f6f8; outline-color: #2563eb; }
+#newTab.padfocus, button.padfocus, .tab.padfocus, #address.padfocus { outline: 3px solid #2563eb; outline-offset: -2px; background: #bfdbfe; }
+#address.padfocus { background: #dbeafe; }
+#shieldMenu.off { opacity: .45; text-decoration: line-through; }
+#notice { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: #fff4cc; border-bottom: 1px solid #e6d58a; }
+#notice[hidden], #notice button[hidden] { display: none; }
+#noticeText { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (prefers-color-scheme: dark) {
+  body { background: #17191d; color: #e6e8eb; }
+  button:hover:enabled { background: #3a3f47; }
+  .tab { background: #23262c; }
+  .tab.active, #nav { background: #2e3239; }
+  #nav { border-color: #17191d; }
+  #address { background: #1d2025; color: #e6e8eb; border-color: #454b55; }
+  #notice { background: #4a3f12; border-color: #6b5b1c; }
+  button.padfocus, .tab.padfocus { background: #1e3a8a; outline-color: #60a5fa; }
+  #address.padfocus { background: #1e3a8a; }
+}
+
+
+/* ---------- animations ---------- */
+@keyframes notice-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+#notice:not([hidden]) { animation: notice-in .22s ease-out both; }
+button { transition: background-color .15s, opacity .15s, transform .12s, outline-color .15s; }
+button:active:enabled { transform: scale(.92); }
+.tab { transition: background-color .15s; }
+#address { transition: background-color .15s, border-color .15s, box-shadow .15s, outline-color .15s; }
+#address:focus { box-shadow: 0 0 0 3px #2563eb33; }
+#reload { display: inline-block; }
+#toggleTheme:active:enabled { transform: rotate(40deg) scale(.9); }

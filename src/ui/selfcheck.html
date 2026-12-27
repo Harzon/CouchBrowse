@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Self-check</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px system-ui, sans-serif; margin: 24px auto; max-width: 820px; padding: 0 16px; }
+  table { border-collapse: collapse; width: 100%; } td { border-bottom: 1px solid #8884; padding: 6px 8px; vertical-align: top; word-break: break-all; }
+  td:first-child { width: 230px; font-weight: 600; } .ok { color: #16a34a; } .bad { color: #dc2626; }
+</style></head>
+<body>
+<h1>Browser self-check</h1>
+<p>Open with <code>--self-check</code>. Reload and restart the browser to see the counters go up (that is what persistence looks like).</p>
+<table id="t"></table>
+<script>
+  const rows = [];
+  const add = (name, value, good) => rows.push([name, String(value), good]);
+  const count = (store, key) => { try { const n = Number(store.getItem(key) || 0) + 1; store.setItem(key, n); return n; } catch (e) { return 'blocked: ' + e.message; } };
+  add('navigator.webdriver', navigator.webdriver, navigator.webdriver === false);
+  add('User-Agent', navigator.userAgent, !/Electron|shield|couchbrowse/i.test(navigator.userAgent));
+  add('navigator.userAgentData.brands', JSON.stringify(navigator.userAgentData?.brands), !/Electron/i.test(JSON.stringify(navigator.userAgentData?.brands)));
+  add('typeof process / require / Buffer', [typeof process, typeof require, typeof Buffer].join(' / '), typeof process === 'undefined' && typeof require === 'undefined' && typeof Buffer === 'undefined');
+  add('localStorage visits (survives restart)', count(localStorage, 'selfcheck'), true);
+  add('sessionStorage visits (this tab only)', count(sessionStorage, 'selfcheck'), true);
+  add('Cookies enabled', navigator.cookieEnabled, navigator.cookieEnabled);
+  document.getElementById('t').innerHTML = rows.map(([n, v, g]) => `<tr><td>${n}</td><td class="${g ? 'ok' : 'bad'}"></td></tr>`).join('');
+  [...document.querySelectorAll('#t tr')].forEach((tr, i) => { tr.children[1].textContent = rows[i][1]; });
+</script></body></html>
