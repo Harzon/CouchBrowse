@@ -1,6 +1,6 @@
 # CouchBrowse
 
-A web browser you can use from the sofa. CouchBrowse is an Electron (Chromium) browser designed to be driven with a game controller on a TV or big screen, while still working with a mouse and keyboard.
+A web browser you can use with a controller. CouchBrowse is an Electron (Chromium) browser designed to be driven with a game controller on a TV or big screen, while still working with a mouse and keyboard.
 
 ![Home screen with the on-screen keyboard open](screenshots/home-keyboard.png)
 
